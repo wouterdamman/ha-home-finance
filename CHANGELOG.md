@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/wouterdamman/ha-home-finance/compare/v0.3.0...v0.4.0) (2026-12-24)
+
+
+### Features
+
+* add interest and withdrawals sensors, require https for non-local hosts ([#7](https://github.com/wouterdamman/ha-home-finance/issues/7)) ([3e42137](https://github.com/wouterdamman/ha-home-finance/commit/3e4213796566021606028799968b7a6924a8e19e))
+
+
+### Bug Fixes
+
+* pin habluetooth to the version Home Assistant 2026.10.4 constrains ([#9](https://github.com/wouterdamman/ha-home-finance/issues/9)) ([be66840](https://github.com/wouterdamman/ha-home-finance/commit/be66840c5ee886c23e63bdad60e1f429f1062ecf))
+
 ## [0.3.0](https://github.com/wouterdamman/ha-home-finance/compare/v0.2.0...v0.3.0) (2026-11-09)
 
 
