@@ -31,6 +31,7 @@ from .api import (
     HomeFinanceClient,
     HomeFinanceConnectionError,
     HomeFinanceError,
+    is_local_host,
     normalize_base_url,
 )
 from .const import (
@@ -65,6 +66,9 @@ async def _validate(flow: ConfigFlow, url: str, token: str) -> tuple[str, JSON]:
         base_url = normalize_base_url(url)
     except ValueError as err:
         raise FlowError("invalid_url") from err
+    parts = urlsplit(base_url)
+    if parts.scheme == "http" and not is_local_host(parts.hostname or ""):
+        raise FlowError("insecure_url")
     client = HomeFinanceClient(async_get_clientsession(flow.hass), base_url, token.strip())
     try:
         info = await client.info()

@@ -151,6 +151,9 @@ KID_SENSORS: tuple[HomeFinanceSensorEntityDescription, ...] = (
     _money("deposits", cents("combined", "depositsCents")),
     _money("withdrawals", cents("combined", "withdrawalsCents")),
     _money("adjustments", cents("combined", "adjustmentsCents")),
+    _money("interest", cents("combined", "interestCents")),
+    _money("interest_this_month", cents("combined", "thisMonth", "interestCents")),
+    _money("interest_this_year", cents("combined", "thisYear", "interestCents")),
     _money(
         "withdrawals_this_month",
         cents("combined", "thisMonth", "withdrawalsCents"),
@@ -229,6 +232,9 @@ POT_SENSORS: tuple[HomeFinanceSensorEntityDescription, ...] = (
     _money("withdrawals", cents("flows", "withdrawalsCents")),
     _money("carryover_out", cents("flows", "carryoverOutCents")),
     _money("adjustments", cents("flows", "adjustmentsCents")),
+    _money("interest", cents("flows", "interestCents")),
+    _money("interest_this_month", cents("flows", "thisMonth", "interestCents")),
+    _money("interest_this_year", cents("flows", "thisYear", "interestCents")),
     _money(
         "allocated_this_year",
         cents("flows", "thisYear", "allocationsCents"),
@@ -254,6 +260,7 @@ HOUSEHOLD_POT_SENSORS: tuple[HomeFinanceSensorEntityDescription, ...] = (
 HOUSEHOLD_PERIOD_SENSORS: tuple[HomeFinanceSensorEntityDescription, ...] = (
     _money("month_income", cents("incomeCents"), attrs_fn=_period_attrs),
     _money("month_expenses", cents("expenseCents"), attrs_fn=_period_attrs),
+    _money("month_withdrawals", cents("withdrawalsCents"), attrs_fn=_period_attrs),
     _money("month_surplus", cents("surplusCents"), attrs_fn=_period_attrs),
     HomeFinanceSensorEntityDescription(
         key="month_status",
@@ -268,6 +275,7 @@ HOUSEHOLD_PERIOD_SENSORS: tuple[HomeFinanceSensorEntityDescription, ...] = (
 HOUSEHOLD_YEAR_SENSORS: tuple[HomeFinanceSensorEntityDescription, ...] = (
     _money("year_income", cents("incomeCents")),
     _money("year_expenses", cents("expenseCents")),
+    _money("year_withdrawals", cents("withdrawalsCents")),
     _money("year_surplus", cents("surplusCents")),
     _money("year_average_monthly_surplus", cents("averageMonthlySurplusCents")),
     HomeFinanceSensorEntityDescription(

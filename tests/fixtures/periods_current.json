@@ -7,5 +7,6 @@
   "incomeCents": 485000,
   "expenseCents": 312500,
   "surplusCents": 172500,
-  "generatedAt": "2026-11-08T14:30:12Z"
+  "generatedAt": "2026-11-08T14:30:12Z",
+  "withdrawalsCents": 7500
 }

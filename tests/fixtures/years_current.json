@@ -7,5 +7,6 @@
   "expenseCents": 4688750,
   "surplusCents": 621250,
   "averageMonthlySurplusCents": 56477,
-  "generatedAt": "2026-11-08T14:30:12Z"
+  "generatedAt": "2026-11-08T14:30:12Z",
+  "withdrawalsCents": 20000
 }

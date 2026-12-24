@@ -28,7 +28,9 @@ supports so far.)
 4. Restart Home Assistant.
 5. Go to **Settings > Devices & services > Add integration** and choose **home-finance**.
 6. A form opens. Enter:
-   - the base URL of your server, for example `https://budget.app.example.com`;
+   - the base URL of your server, for example `https://budget.app.example.com`. Plain `http://`
+     is only accepted for private addresses and local names (such as `192.168.x.x`, `.lan`,
+     `.local` or a name without a dot), because the token is sent with every request;
    - the token (see below). It is a password field and is stored as a secret;
    - the name of the **Household** device that holds the totals. The suggestion is `Huishouden`
      on a Dutch-language Home Assistant and `Household` otherwise. The household entity IDs are
@@ -106,6 +108,9 @@ longer in the default set, except ones you enabled or disabled yourself.
 | `sensor.<device>_total_deposits` | `sensor.<device>_totaal_gestort` | All deposits | off |
 | `sensor.<device>_total_withdrawals` | `sensor.<device>_totaal_opgenomen` | All withdrawals | off |
 | `sensor.<device>_total_adjustments` | `sensor.<device>_totaal_correcties` | All adjustments | off |
+| `sensor.<device>_total_interest` | `sensor.<device>_totaal_rente` | All bank interest (home-finance 2.7.0 or newer) | off |
+| `sensor.<device>_interest_this_month` | `sensor.<device>_rente_deze_maand` | Interest this month | off |
+| `sensor.<device>_interest_this_year` | `sensor.<device>_rente_dit_jaar` | Interest this year | off |
 | `sensor.<device>_withdrawn_this_month` | `sensor.<device>_opgenomen_deze_maand` | Withdrawals this month | off |
 | `sensor.<device>_withdrawn_this_year` | `sensor.<device>_opgenomen_dit_jaar` | Withdrawals this year | off |
 | `sensor.<device>_saved_by_us_net_this_month` | `sensor.<device>_door_ons_gespaard_netto_deze_maand` | Saved by us, net this month | off |
@@ -147,6 +152,9 @@ a pot without a goal has no sensors stuck on `unknown`. The same holds for the s
 | `sensor.<device>_total_withdrawals` | `sensor.<device>_totaal_opgenomen` | All withdrawals | off |
 | `sensor.<device>_total_carried_over` | `sensor.<device>_totaal_doorgeschoven` | All carry-over out | off |
 | `sensor.<device>_total_adjustments` | `sensor.<device>_totaal_correcties` | All adjustments | off |
+| `sensor.<device>_total_interest` | `sensor.<device>_totaal_rente` | All bank interest (home-finance 2.7.0 or newer) | off |
+| `sensor.<device>_interest_this_month` | `sensor.<device>_rente_deze_maand` | Interest this month | off |
+| `sensor.<device>_interest_this_year` | `sensor.<device>_rente_dit_jaar` | Interest this year | off |
 | `sensor.<device>_allocated_this_year` | `sensor.<device>_toegewezen_dit_jaar` | Allocated this year | off |
 | `sensor.<device>_deposited_this_month` | `sensor.<device>_gestort_deze_maand` | Deposits this month | off |
 | `sensor.<device>_withdrawn_this_month` | `sensor.<device>_opgenomen_deze_maand` | Withdrawals this month | off |
@@ -165,6 +173,7 @@ On the Household device:
 |---|---|---|---|
 | `sensor.<device>_month_income` | `sensor.<device>_inkomsten_deze_maand` | Income this month | on |
 | `sensor.<device>_month_expenses` | `sensor.<device>_uitgaven_deze_maand` | Expenses this month | on |
+| `sensor.<device>_month_withdrawals` | `sensor.<device>_opnames_deze_maand` | Pot and kid withdrawals booked into this month; included in the surplus (home-finance 2.7.0 or newer) | off |
 | `sensor.<device>_month_surplus` | `sensor.<device>_overschot_deze_maand` | Surplus this month (can be negative) | on |
 | `sensor.<device>_month_status` | `sensor.<device>_status_maand` | `open` or `closed` | off |
 
@@ -178,6 +187,7 @@ current month has no period yet, home-finance falls back to an earlier one and
 |---|---|---|---|
 | `sensor.<device>_year_income` | `sensor.<device>_inkomsten_dit_jaar` | Income this year (year-to-date) | off |
 | `sensor.<device>_year_expenses` | `sensor.<device>_uitgaven_dit_jaar` | Expenses this year | off |
+| `sensor.<device>_year_withdrawals` | `sensor.<device>_opnames_dit_jaar` | Pot and kid withdrawals booked into this year; included in the surplus (home-finance 2.7.0 or newer) | off |
 | `sensor.<device>_year_surplus` | `sensor.<device>_overschot_dit_jaar` | Surplus this year | on |
 | `sensor.<device>_year_average_monthly_surplus` | `sensor.<device>_gemiddeld_overschot_per_maand_dit_jaar` | Surplus divided by the number of periods so far | off |
 | `sensor.<device>_year_open_periods` | `sensor.<device>_open_maanden_dit_jaar` | Open months this year | off |

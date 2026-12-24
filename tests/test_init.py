@@ -77,6 +77,10 @@ async def test_full_setup(
     assert _state(hass, "sensor.sam_bank_difference") == "5"
     assert _state(hass, "sensor.sam_last_entry") == "2026-11-02"
     assert _state(hass, "sensor.sam_last_entry_amount") == "25"
+    assert _state(hass, "sensor.sam_total_interest") == "2.5"
+    assert _state(hass, "sensor.sam_interest_this_month") == "0.5"
+    assert _state(hass, "sensor.sam_interest_this_year") == "2.5"
+    assert _state(hass, "sensor.noor_total_interest") == STATE_UNKNOWN
     total = hass.states.get("sensor.sam_total")
     assert total.attributes["unit_of_measurement"] == "EUR"
     assert total.attributes["device_class"] == "monetary"
@@ -107,6 +111,9 @@ async def test_full_setup(
     assert _state(hass, "sensor.vacation_net_this_month") == "50"
     assert _state(hass, "sensor.vacation_net_this_year") == "1100"
     assert _state(hass, "sensor.vacation_split") == "25"
+    assert _state(hass, "sensor.buffer_total_interest") == "12"
+    assert _state(hass, "sensor.buffer_interest_this_month") == "1"
+    assert _state(hass, "sensor.buffer_interest_this_year") == "9"
     assert hass.states.get("sensor.vacation_split").attributes["period_status"] == "open"
     assert _state(hass, "sensor.vacation_last_entry") == "2026-11-02"
     assert _state(hass, "binary_sensor.vacation_goal_reached") == "off"
@@ -136,12 +143,14 @@ async def test_full_setup(
     assert _state(hass, "sensor.household_pots_target_total") == "7000"
     assert _state(hass, "sensor.household_month_income") == "4850"
     assert _state(hass, "sensor.household_month_expenses") == "3125"
+    assert _state(hass, "sensor.household_month_withdrawals") == "75"
     assert _state(hass, "sensor.household_month_surplus") == "1725"
     assert _state(hass, "sensor.household_month_status") == "open"
     status = hass.states.get("sensor.household_month_status").attributes
     assert (status["year"], status["month"], status["is_current_month"]) == (2026, 11, True)
     assert _state(hass, "sensor.household_year_income") == "53100"
     assert _state(hass, "sensor.household_year_expenses") == "46887.5"
+    assert _state(hass, "sensor.household_year_withdrawals") == "200"
     assert _state(hass, "sensor.household_year_surplus") == "6212.5"
     assert _state(hass, "sensor.household_year_average_monthly_surplus") == "564.77"
 

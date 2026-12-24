@@ -15,6 +15,7 @@ from custom_components.home_finance.api import (
     HomeFinanceNotFoundError,
     HomeFinanceScopeError,
     HomeFinanceServerError,
+    is_local_host,
     normalize_base_url,
 )
 
@@ -158,3 +159,21 @@ async def test_details_returns_404s(aioclient_mock: AiohttpClientMocker) -> None
     assert kids["sam"]["name"] == "Sam"
     assert isinstance(kids["noor"], HomeFinanceNotFoundError)
     assert pots["vacation"]["kind"] == "normal"
+
+
+@pytest.mark.parametrize(
+    ("host", "local"),
+    [
+        ("192.168.1.10", True),
+        ("127.0.0.1", True),
+        ("[::1]", True),
+        ("budget", True),
+        ("budget.lan", True),
+        ("home-finance.apps.svc.cluster.local", True),
+        ("budget.app.example.com", False),
+        ("8.8.8.8", False),
+    ],
+)
+def test_is_local_host(host: str, local: bool) -> None:
+    """Plain http is only accepted for local-network hosts."""
+    assert is_local_host(host) is local
