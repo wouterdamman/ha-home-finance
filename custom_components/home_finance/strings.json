@@ -56,6 +56,7 @@
       "no_scopes": "The token has none of the scopes kids:read, pots:read, periods:read or years:read.",
       "unsupported_api": "The server speaks an unsupported Integration API version.",
       "invalid_url": "Enter an address that starts with http or https.",
+      "insecure_url": "Plain http is only allowed for addresses on your own network. Use https for this address.",
       "unknown": "Unexpected error.",
       "no_scope_selected": "Choose at least one."
     },
@@ -165,6 +166,15 @@
       },
       "adjustments": {
         "name": "Total adjustments"
+      },
+      "interest": {
+        "name": "Total interest"
+      },
+      "interest_this_month": {
+        "name": "Interest this month"
+      },
+      "interest_this_year": {
+        "name": "Interest this year"
       },
       "withdrawals_this_month": {
         "name": "Withdrawn this month"
@@ -280,6 +290,23 @@
           }
         }
       },
+      "month_withdrawals": {
+        "name": "Month withdrawals",
+        "state_attributes": {
+          "year": {
+            "name": "Year"
+          },
+          "month": {
+            "name": "Month"
+          },
+          "is_current_month": {
+            "name": "Current month"
+          },
+          "closed_at": {
+            "name": "Closed at"
+          }
+        }
+      },
       "month_surplus": {
         "name": "Month surplus",
         "state_attributes": {
@@ -323,6 +350,9 @@
       },
       "year_expenses": {
         "name": "Year expenses"
+      },
+      "year_withdrawals": {
+        "name": "Year withdrawals"
       },
       "year_surplus": {
         "name": "Year surplus"

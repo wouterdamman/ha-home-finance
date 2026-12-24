@@ -8,6 +8,7 @@ responses are returned as plain dictionaries and read with ``.get``.
 from __future__ import annotations
 
 import asyncio
+import ipaddress
 import logging
 import re
 from typing import Any
@@ -76,6 +77,22 @@ def normalize_base_url(url: str) -> str:
     return urlunsplit((parts.scheme.lower(), netloc, path.rstrip("/"), "", ""))
 
 
+_LOCAL_SUFFIXES = (".local", ".lan", ".internal", ".home.arpa", ".svc", ".cluster.local")
+
+
+def is_local_host(host: str) -> bool:
+    """Return whether ``host`` is a private, loopback or local-network name.
+
+    Plain http is only acceptable there: the token is sent with every request.
+    """
+    host = host.strip("[]").lower().rstrip(".")
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return "." not in host or host.endswith(_LOCAL_SUFFIXES)
+    return ip.is_private or ip.is_loopback or ip.is_link_local
+
+
 def _check_slug(slug: str) -> str:
     if not _SLUG_RE.match(slug):
         raise HomeFinanceNotFoundError(404, "not_found", "invalid slug")
@@ -120,7 +137,8 @@ class HomeFinanceClient:
             raise HomeFinanceConnectionError(f"{type(err).__name__} on {path}") from err
 
         if status == 200 and isinstance(body, dict):
-            _LOGGER.debug("GET %s: %s", path, body)
+            # Keys only: bodies hold the household's financial figures.
+            _LOGGER.debug("GET %s: HTTP 200, keys %s", path, sorted(body))
             return body
 
         code = message = None

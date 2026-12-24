@@ -11,14 +11,17 @@
       "depositsCents": 3000,
       "withdrawalsCents": 0,
       "adjustmentsCents": 0,
-      "netCents": 3000
+      "netCents": 3000,
+      "interestCents": 50
     },
     "thisYear": {
       "depositsCents": 6500,
       "withdrawalsCents": 3500,
       "adjustmentsCents": 0,
-      "netCents": 3000
-    }
+      "netCents": 3000,
+      "interestCents": 250
+    },
+    "interestCents": 250
   },
   "pots": {
     "ours": {

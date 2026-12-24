@@ -113,6 +113,8 @@ def _info(**changes: Any) -> dict[str, Any]:
         (_info(scopes=["other:read"]), BASE_URL, "no_scopes"),
         (_info(scopes=None), BASE_URL, "no_scopes"),
         (load("info"), "budget.app.example.com", "invalid_url"),
+        (load("info"), "http://budget.app.example.com", "insecure_url"),
+        (load("info"), "http://8.8.8.8", "insecure_url"),
     ],
 )
 async def test_user_errors_then_recover(

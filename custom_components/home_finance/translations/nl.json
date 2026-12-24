@@ -56,6 +56,7 @@
       "no_scopes": "Het token heeft geen van de scopes kids:read, pots:read, periods:read of years:read.",
       "unsupported_api": "De server gebruikt een niet-ondersteunde versie van de Integration API.",
       "invalid_url": "Vul een adres in dat met http of https begint.",
+      "insecure_url": "Gewoon http mag alleen voor adressen in je eigen netwerk. Gebruik https voor dit adres.",
       "unknown": "Onverwachte fout.",
       "no_scope_selected": "Kies er minstens één."
     },
@@ -165,6 +166,15 @@
       },
       "adjustments": {
         "name": "Totaal correcties"
+      },
+      "interest": {
+        "name": "Totaal rente"
+      },
+      "interest_this_month": {
+        "name": "Rente deze maand"
+      },
+      "interest_this_year": {
+        "name": "Rente dit jaar"
       },
       "withdrawals_this_month": {
         "name": "Opgenomen deze maand"
@@ -280,6 +290,23 @@
           }
         }
       },
+      "month_withdrawals": {
+        "name": "Opnames deze maand",
+        "state_attributes": {
+          "year": {
+            "name": "Jaar"
+          },
+          "month": {
+            "name": "Maand"
+          },
+          "is_current_month": {
+            "name": "Huidige maand"
+          },
+          "closed_at": {
+            "name": "Afgesloten op"
+          }
+        }
+      },
       "month_surplus": {
         "name": "Overschot deze maand",
         "state_attributes": {
@@ -323,6 +350,9 @@
       },
       "year_expenses": {
         "name": "Uitgaven dit jaar"
+      },
+      "year_withdrawals": {
+        "name": "Opnames dit jaar"
       },
       "year_surplus": {
         "name": "Overschot dit jaar"

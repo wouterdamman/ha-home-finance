@@ -16,7 +16,8 @@
       "withdrawalsCents": 0,
       "carryoverOutCents": 0,
       "adjustmentsCents": 0,
-      "netCents": 5000
+      "netCents": 5000,
+      "interestCents": 100
     },
     "thisYear": {
       "allocationsCents": 150000,
@@ -24,8 +25,10 @@
       "withdrawalsCents": 50000,
       "carryoverOutCents": 0,
       "adjustmentsCents": -5000,
-      "netCents": 110000
-    }
+      "netCents": 110000,
+      "interestCents": 900
+    },
+    "interestCents": 1200
   },
   "target": null,
   "split": null,
